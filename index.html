@@ -453,6 +453,35 @@
       font-weight: 500;
     }
 
+    /* Gallery */
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover {
+      border-color: var(--border);
+      transform: translateY(-5px);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 8;
+      object-fit: cover;
+    }
+
+    .gallery-item figcaption {
+      padding: 16px 22px;
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
     /* Declaration Box */
     .quote-box {
       margin-top: 28px;
@@ -518,6 +547,7 @@
       <a class="nav-link" data-route="experience" onclick="navigateTo('experience')">Experience</a>
       <a class="nav-link" data-route="skills" onclick="navigateTo('skills')">Skills</a>
       <a class="nav-link" data-route="education" onclick="navigateTo('education')">Education</a>
+      <a class="nav-link" data-route="gallery" onclick="navigateTo('gallery')">Gallery</a>
       <a class="nav-link" data-route="contact" onclick="navigateTo('contact')">Contact</a>
     </nav>
   </header>
@@ -718,7 +748,25 @@
       </div>
     </section>
 
-    <!-- ROUTE 6: CONTACT -->
+    <!-- ROUTE 6: GALLERY -->
+    <section id="gallery" class="route-section">
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-subtitle">Fresh from the kitchen.</p>
+
+      <div class="grid-2">
+        <figure class="gallery-item">
+          <img src="images/gallery/croissant.jpg" width="1079" height="1075" loading="lazy" alt="Golden, flaky croissant on a dark granite counter" />
+          <figcaption>Croissant</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="images/gallery/rustic-loaves.jpg" width="1078" height="958" loading="lazy" alt="Two crusty, flour-dusted loaves of bread, one with seeds" />
+          <figcaption>Rustic Bread Loaves</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ROUTE 7: CONTACT -->
     <section id="contact" class="route-section">
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-subtitle">Open to culinary opportunities, collaborations, and hospitality roles.</p>
@@ -799,7 +847,7 @@
     // Handle initial hash route on page load
     window.addEventListener('DOMContentLoaded', () => {
       const hash = window.location.hash.replace('#', '');
-      const validRoutes = ['home', 'about', 'experience', 'skills', 'education', 'contact'];
+      const validRoutes = ['home', 'about', 'experience', 'skills', 'education', 'gallery', 'contact'];
       if (validRoutes.includes(hash)) {
         navigateTo(hash);
       }
